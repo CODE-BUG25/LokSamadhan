@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # LokSaarthi Civic AI Platform
 
 **AI that listens, predicts, and helps cities act.**
@@ -158,3 +159,7 @@ a real LLM-backed pipeline would return, so swapping in the Anthropic API is a d
 ## License
 
 MIT — see [`LICENSE`](LICENSE). Portions of this codebase were generated with AI assistance.
+=======
+# LokSamadhan
+An AI-powered civic grievance platform that helps citizens register, track, and resolve public issues through an intuitive interface. Features smart complaint categorization, real-time tracking, multilingual support, and data-driven insights for improved governance.
+>>>>>>> d521def88fd9a73133a944ef67edcf6645a52ac3
