@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --focus-ring: 0 0 0 3px rgba(245, 158, 11, 0.5);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  outline-color: #f59e0b;
+}
+
+:focus-visible {
+  outline: 2px solid #f59e0b;
+  outline-offset: 2px;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: "Fraunces", Georgia, serif;
+}
+
+/* Text in a script other than Latin renders through the OS's own font for
+   that script (Nirmala UI, Noto Sans, etc.) rather than being forced through
+   Fraunces/Inter, which have no native glyphs for Devanagari, Tamil, and so
+   on — this keeps every one of the 12 supported languages looking native. */
+[lang]:not([lang="en"]) {
+  font-family: "Noto Sans", "Nirmala UI", system-ui, sans-serif;
+}
+
+/* The signature motif: a slow-turning 24-spoke wheel used ambiently in the
+   hero and functionally as the pipeline/mic "listening" indicator. */
+@keyframes chakra-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.chakra-spin {
+  animation: chakra-spin 40s linear infinite;
+  transform-origin: center;
+}
+.chakra-spin-fast {
+  animation: chakra-spin 3s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.7; }
+  80%, 100% { transform: scale(1.6); opacity: 0; }
+}
+.pulse-ring {
+  animation: pulse-ring 1.6s cubic-bezier(0.2, 0.6, 0.4, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  background: #1f2a6b;
+  color: white;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0 0 0.5rem 0;
+}
+.skip-link:focus {
+  left: 0;
+}
